@@ -11,20 +11,20 @@ Vulu, a Hulu clone, is a video streaming service that allows users to access a v
     like watch videos. 
 
 ### 3. Display Videos (06/01/2019, 3 days)
-  + Logged in users can see thumbnails of videos 
-  + Users can hover over videos and picture will enlarge and    display video description.
-  + Clicking on video will take user to new page where video    plays.
+  + Logged in users can see thumbnails of shows 
+  + Users can hover over shows and picture will enlarge and display show description.
+  + Clicking on show will bring up show show page and display episdoes for that show.
+  + Clicking on an episode will play load and play that episode
 
 ### 4. Generes (06/03/2019, 1 day)
-  + Logged in users can select a genere and videos dispayed     will adjust to show only those videos.
+  + Logged in users can select a genere and shows dispayed will adjust to show only those shows for that genre.
 
 ### 5. MyList (CRUD) (6/04/2019 1 day), 
-  + Users have a private dashboard that they can add videos     to, access the videos through, and delete videos from.
+  + Users have a private dashboard called My Shows that they can add shows to, access the shows through, and remove shows from.
 
-### 6.  Comments Profile (06/05/2019, 1 day)
-  + Users can comment on videos
-  + Users can have a profile
-
+### 6.  Comments (06/05/2019, 1 day)
+  + Users can comment on shows
+  + comments apear on shows show page
 
 
 ### 7. Production README (06/6/2019, 0.5 days)

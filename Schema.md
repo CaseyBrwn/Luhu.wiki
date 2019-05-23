@@ -37,6 +37,7 @@
 | `episode_name`       | string    | not null                       |
 | `description`        | string    | not null                       |
 | `video_url`          | string    | not null                       |
+| `image_url`          | string    | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
@@ -46,6 +47,7 @@
 ## `MyShows`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
+| `id`                 | string    | not null                       |
 | `show_id`            | string    | not null                       |
 | `user_id`            | string    | not null                       |
 
