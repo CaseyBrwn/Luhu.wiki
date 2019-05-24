@@ -10,20 +10,18 @@ The following routes, defined in `App`, will render components between `NavBar` 
 
 + `/`
   + `Splash`
-+ `/login`
-  + `SessionForm`
-+ `/signup`
-  + `SessionForm`
-+ `/feed`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
+    + `/login`
+     + `SessionForm`
+    + `/signup`
+     + `SessionForm`
++ `/Shows`
+  + `ShowIndex`
 + `/users/:userId`
-  + `ProfileComponent`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
-+ `/chirps/new`
-  + `ChirpForm`
-+ `/chirps/:chirpId`
-  + `ChirpShow`
-+ `/chirps/:chirpId/edit`
-  + `ChirpForm`
+  + `My Shows`
++ `/Shows/:showId`
+  + `ShowShowPage`
+  + `EpisodeIndex`
++ `/Show/:showId/:episodeId`
+  + `EpisdoePlayPage`    
++ `/Show/:showID/comments/post`
+  + `Comment Form`
