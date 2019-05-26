@@ -36,7 +36,7 @@
 | `show_id`            | string    | not null                       |
 | `episode_name`       | string    | not null                       |
 | `description`        | string    | not null                       |
-| `video_url`          | string    | not null                       |
+| `aws_attach`         | string    | not null                       |
 | `image_url`          | string    | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
@@ -44,16 +44,38 @@
 + `show_id` references `show`
 +  index on `:id, unique: true`
 
-## `MyShows`
+## `Movies`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `Title`              | string    | not null                       |
+| `description`        | string    | not null                       |
+| `aws_attach`         | string    | not null                       |
+| `image_url`          | string    | not null                       |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
+## `user_Shows`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | string    | not null                       |
 | `show_id`            | string    | not null                       |
+| `movie_id`           | string    | not null                       |
 | `user_id`            | string    | not null                       |
 
 + `show_id` references `show`
 + `user_id` references `show`
 + index on `[:user_id, show_id]`
+
+## `genres`
+| column name          | data type | details   |              |
+|:---------------------|:---------:|:----------| -----------  |
+| `id`                 | integer   | not null  |              |
+| `genreable_type`     | string    | not null  |              |
+| `genreable_id`       | integer   | not null, |  show_id     |
+| `genreable_id`       | integer   | not null, |  movie_id    | 
+
+
 
   
 ## `Show comments`
@@ -65,6 +87,7 @@
 | `body`            | text      | not null                       |           
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
+
 
 + `user_id` references `users`  
 + `show_id` references `show`
