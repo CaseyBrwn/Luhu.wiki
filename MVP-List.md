@@ -38,7 +38,6 @@ Vulu, a Hulu clone, is a video streaming service that allows users to access a v
 ### 5. Search (6/06/2019 1 day), 
   + Users will be able to search for shows and videos by title.
 
-
 ### 5. MyList (CRUD) (6/07/2019 1 day), 
   + Users have a private dashboard called My Shows 
   + Dashboard will display all shows that a user has added via optional buttons displayed under each shows, and on shows show page.

@@ -11,10 +11,10 @@
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
-
 + index on `:username, unique: true`
 + index on `:email, unique: true`
 + index on `:session_token, unique: true`
+
   
 ## `Shows`
 | column name          | data type | details                        |
@@ -62,7 +62,7 @@
 | `genreable_type`     | string    | not null                       |
 | `user_id`            | integer   | not null                       |
 
-+ `generable_id` references `show and moive`
++ `generable_id` references `show and movie`
 + `user_id` references `user`
 +  index on `[:user_id, show_id]`
 
@@ -75,21 +75,5 @@
 | `genreable_id`       | integer   | not null, | 
 | `genreable_type`     | string    | not null, |  
 
-+ `generable_id` references `show and moive`
-
-  
-## `Show comments`
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `genreable_id`    | integer   | not null,                      | 
-| `genreable_type`  | string    | not null,                      |
-| `body`            | text      | not null                       |           
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
-
-
-+ `generable_id` references `show and moive`
-+ index on `[:id], unique: true`
-+ index on `[:generable_id]`
-
++ `generable_id` references `show and movie`
+ 
