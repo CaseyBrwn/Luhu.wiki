@@ -44,19 +44,11 @@ Vulu, a Hulu clone, is a video streaming service that allows users to access a v
   + Dashboard will display all shows that a user has added via optional buttons displayed under each shows, and on shows show page.
   + User will be able to remove shows from this list
 
-### 6. Bonus Feature Comments (06/05/2019, 1 day)
-  + Users can comment on shows
-  + comments apear on shows show page
-  + Users can delete their own comments
-
-### 7. Bonus Feature Comments (06/05/2019, 1 day)
+### 7. Bonus Feature Profile (06/05/2019, 1 day)
+  + User can create profiles
   + Users can have a profile, with a profile page
-  + User can choose an image for their profile picture
-  + Users write a blurb about themselves 
-  + Users can indicate their favorite shows
-  + Displays most recently watched videos for use
-  + Other users can see this profile page but cannot edit 
-
+  + Users can indicate their name, age and sex
+  + user can switch between profiles
 
 
 ### 7. Production README (06/6/2019, 0.5 days)

@@ -21,7 +21,6 @@
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
 | `show_title`         | string    | not null                       |
-| `genre`              | string    | not null                       |
 | `description`        | string    | not null                       |
 | `image_url`          | string    | not null                       |
 | `created_at`         | datetime  | not null                       |
@@ -59,38 +58,38 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | string    | not null                       |
-| `show_id`            | string    | not null                       |
-| `movie_id`           | string    | not null                       |
-| `user_id`            | string    | not null                       |
+| `genreable_id`       | integer   | not null                       |
+| `genreable_type`     | string    | not null                       |
+| `user_id`            | integer   | not null                       |
 
-+ `show_id` references `show`
-+ `user_id` references `show`
-+ index on `[:user_id, show_id]`
++ `generable_id` references `show and moive`
++ `user_id` references `user`
++  index on `[:user_id, show_id]`
+
 
 ## `genres`
-| column name          | data type | details   |              |
-|:---------------------|:---------:|:----------| -----------  |
-| `id`                 | integer   | not null  |              |
-| `genreable_type`     | string    | not null  |              |
-| `genreable_id`       | integer   | not null, |  show_id     |
-| `genreable_id`       | integer   | not null, |  movie_id    | 
+| column name          | data type | details   | 
+|:---------------------|:---------:|:----------| 
+| `id`                 | integer   | not null  | 
+| `genre`              | string    | not null  |  
+| `genreable_id`       | integer   | not null, | 
+| `genreable_type`     | string    | not null, |  
 
-
++ `generable_id` references `show and moive`
 
   
 ## `Show comments`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `user_id`         | integer   | not null, indexed, foreign key |
-| `show_id`         | integer   | not null, indexed, foreign key |  
+| `genreable_id`    | integer   | not null,                      | 
+| `genreable_type`  | string    | not null,                      |
 | `body`            | text      | not null                       |           
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 
-+ `user_id` references `users`  
-+ `show_id` references `show`
++ `generable_id` references `show and moive`
 + index on `[:id], unique: true`
-+ index on `[:user_id, :show_id]`
++ index on `[:generable_id]`
 
