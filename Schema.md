@@ -4,15 +4,13 @@
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
 | `id`              | integer   | not null, primary key     |
-| `username`        | string    | not null, indexed, unique |
-| `email`           | string    | not null, indexed, unique |         
+| `username`        | string    | not null, indexed, unique |     
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
 + index on `:username, unique: true`
-+ index on `:email, unique: true`
 + index on `:session_token, unique: true`
 
   
@@ -20,9 +18,8 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `show_title`         | string    | not null                       |
+| `title`              | string    | not null                       |
 | `description`        | string    | not null                       |
-| `image_url`          | string    | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
@@ -32,48 +29,61 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `show_id`            | string    | not null                       |
-| `episode_name`       | string    | not null                       |
+| `show_id`            | integer   | not null                       |
+| `title`              | string    | not null                       |
 | `description`        | string    | not null                       |
-| `aws_attach`         | string    | not null                       |
-| `image_url`          | string    | not null                       |
+| `episode_number`     | interger  | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
 + `show_id` references `show`
-+  index on `:id, unique: true`
++  index on `[:id, show_id]`
 
 ## `Movies`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `Title`              | string    | not null                       |
+| `title`              | string    | not null                       |
 | `description`        | string    | not null                       |
-| `aws_attach`         | string    | not null                       |
-| `image_url`          | string    | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
+
++  index on `:id`
 
 ## `user_Shows`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | string    | not null                       |
-| `genreable_id`       | integer   | not null                       |
-| `genreable_type`     | string    | not null                       |
+| `videoable_id`       | integer   | not null                       |
+| `videoable_type`     | string    | not null                       |
 | `user_id`            | integer   | not null                       |
 
-+ `generable_id` references `show and movie`
++ `videoable_id` references `show and movie`
 + `user_id` references `user`
-+  index on `[:user_id, show_id]`
++  index on `[:user_id, videoable_id]`
 
 
-## `genres`
+## `genres_joins_table`
+| column name          | data type | details   | 
+|:---------------------|:---------:|:----------| 
+| `genere_id`          | integer   | not null  | 
+| `genre`              | string    | not null  |  
+| `videoable`          | integer   | not null, | 
+| `videoable_type`     | string    | not null, |  
+
++ `videoable_id` references `show and movie`
++ `genere_id` references `genere`
++  index on `[:genere_id, videoable_id]`
+
+## `genres_joins_table`
 | column name          | data type | details   | 
 |:---------------------|:---------:|:----------| 
 | `id`                 | integer   | not null  | 
 | `genre`              | string    | not null  |  
-| `genreable_id`       | integer   | not null, | 
-| `genreable_type`     | string    | not null, |  
 
-+ `generable_id` references `show and movie`
++  index on `:genere_id`
+
+
+
+
  

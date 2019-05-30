@@ -5,7 +5,7 @@
       1: {
         id: 1,
         show_title: "Rick and Morty",
-        genre: [2, 4],
+        genre_id: [2, 4],
         description: "Rick and Morty go on adventures and debate existence in this fun for the whole family cartoon",
         image_url: "blob:https://www.youtube.com/3982ea89-d961-44a6-9a7c-8cecde688e14",
         episode_id: [2,6,7]
@@ -14,7 +14,7 @@
       2: {
         id: 2,
         show_title: "Planet Earth"
-        genre: [5]
+        genre_id: [5]
         description: "The earth is capured in high def has David A.'s voice smooths over all your worries"
         image_url: "blob:https://www.youtube.com/3982ea89-d961-44a6-9a7c-8cecde688e14"
         episode_id: [1,10,12]
@@ -22,7 +22,7 @@
       3: {
         id: 3,
         show_title: "Battman",
-        genre: [4]
+        genre_id: [4]
         description: "Battman broods over his dead parents"
         image_url: "https://youtu.be/sA3XwyenBRo"
         episode_id: [3,14,19]
@@ -62,7 +62,7 @@
       1: {
         id: 1,
         Title: "Forest Gump",
-        genre: [1,4,5]
+        genre_id: [1,4,5]
         description: "An unassuming man finds himself inadvertently playing a pivitol role in some of the most important events of the latter half of the twentyth century",
         aws_connect: "blob:https://www.youtube.com/3982ea89-a6-9a7c-8cecde68",
         image_url: "https://www.example.com/98a9ds8f7afjbkj-sdf"
@@ -71,7 +71,7 @@
       2: {
         id: 2,
         Title: "The Matrix",
-        genre: [4,6,7]
+        genre_id: [4,6,7]
         description: "One mans mind is blown in an attempt to eat cereal",
         aws_connect: "blob:https://www.youtube.com/3982ea89-a6-9a7c-8cecde68",
         image_url: "https://www.example.com/98a9ds8f7afjbkj-sdf"
@@ -111,7 +111,6 @@
   },
   errors: {
     login: ["Incorrect username/password combination"],
-    commentForm: ["Comment body cannot be blank"],
   },
   session: { currentUserId: 2 }
 }
